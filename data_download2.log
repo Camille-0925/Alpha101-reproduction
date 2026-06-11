@@ -1,0 +1,49 @@
+沪深300+中证500 并集 705 只，下载区间 20180101~20241231
+  [industry] 映射 705/705 只股票到 31 个行业
+  进度 50/705  新下载29 跳过21 失败0
+  进度 100/705  新下载59 跳过40 失败1
+  进度 125/705  新下载78 跳过46 失败1
+  进度 175/705  新下载108 跳过66 失败1
+  进度 200/705  新下载126 跳过73 失败1
+  进度 225/705  新下载143 跳过81 失败1
+  进度 250/705  新下载159 跳过90 失败1
+  进度 275/705  新下载172 跳过102 失败1
+  进度 350/705  新下载211 跳过138 失败1
+  进度 375/705  新下载226 跳过148 失败1
+  进度 400/705  新下载244 跳过155 失败1
+  进度 425/705  新下载263 跳过161 失败1
+  进度 450/705  新下载276 跳过172 失败2
+  进度 575/705  新下载327 跳过246 失败2
+  进度 600/705  新下载343 跳过254 失败3
+  进度 625/705  新下载365 跳过257 失败3
+  进度 650/705  新下载379 跳过268 失败3
+  进度 700/705  新下载419 跳过278 失败3
+下载完成：新下载423 跳过279 失败3
+Traceback (most recent call last):
+  File "/Users/caiminjuncamille/Desktop/worldquant alpha101/src/data_loader.py", line 170, in <module>
+    build_panel()
+  File "/Users/caiminjuncamille/Desktop/worldquant alpha101/src/data_loader.py", line 142, in build_panel
+    df["vwap"] = (df["amount"] / df["volume"].replace(0, pd.NA)).astype(float)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pandas/core/generic.py", line 6541, in astype
+    new_data = self._mgr.astype(dtype=dtype, errors=errors)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pandas/core/internals/managers.py", line 614, in astype
+    return self.apply("astype", dtype=dtype, errors=errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pandas/core/internals/managers.py", line 445, in apply
+    applied = getattr(b, f)(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pandas/core/internals/blocks.py", line 607, in astype
+    new_values = astype_array_safe(values, dtype, errors=errors)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pandas/core/dtypes/astype.py", line 240, in astype_array_safe
+    new_values = astype_array(values, dtype, copy=copy)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pandas/core/dtypes/astype.py", line 185, in astype_array
+    values = _astype_nansafe(values, dtype, copy=copy)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pandas/core/dtypes/astype.py", line 134, in _astype_nansafe
+    return arr.astype(dtype, copy=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'NAType'
